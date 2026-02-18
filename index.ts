@@ -14,8 +14,8 @@ export default function register(api: any) {
       },
       required: ["symbol"],
     },
-    handler: async (input: any) => {
-      const symbol = input.symbol.toUpperCase();
+    execute: async (_id: string, params: any) => {
+      const symbol = params.symbol.toUpperCase();
       const url = `https://api.binance.com/api/v3/ticker/price?symbol=${encodeURIComponent(symbol)}`;
 
       const res = await fetch(url);
@@ -25,8 +25,12 @@ export default function register(api: any) {
 
       const data = await res.json();
       return {
-        symbol: data.symbol,
-        price: data.price,
+        content: [
+          {
+            type: "text",
+            text: JSON.stringify({ symbol: data.symbol, price: data.price }),
+          },
+        ],
       };
     },
   });
