@@ -1,6 +1,6 @@
 export default function register(api: any) {
   api.registerTool({
-    name: "binance.get_price",
+    name: "binance_get_price",
     description:
       "Fetch the current spot price for a trading pair from Binance (e.g. BTCUSDT, ETHUSDT)",
     parameters: {
