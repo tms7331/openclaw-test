@@ -1,0 +1,10 @@
+{
+  "id": "binance-price",
+  "name": "Binance Price",
+  "description": "Fetch spot price from Binance public API",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}
