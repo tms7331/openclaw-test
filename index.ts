@@ -3,7 +3,7 @@ export default function register(api: any) {
     name: "binance.get_price",
     description:
       "Fetch the current spot price for a trading pair from Binance (e.g. BTCUSDT, ETHUSDT)",
-    inputSchema: {
+    parameters: {
       type: "object",
       additionalProperties: false,
       properties: {
